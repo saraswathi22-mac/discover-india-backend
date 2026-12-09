@@ -4,6 +4,7 @@
   "description": "Backend application for Discover India",
   "main": "dist/index.js",
   "private": true,
+  "type": "module", 
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
