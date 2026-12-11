@@ -1,3 +1,4 @@
+import { env } from "./config/env.js";
 import {
   getAllStates,
   getStateById,
@@ -17,3 +18,9 @@ console.log(getTotalStates());
 
 console.log("\nState with ID 5:");
 console.log(getStateById(5));
+console.log("\nApplication Configuration:");
+
+console.log("App Name:", env.appName);
+console.log("Port:", env.port);
+console.log("Environment:", env.nodeEnv);
+console.log("Port Type:", typeof env.port);
