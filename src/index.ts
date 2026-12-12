@@ -1,26 +1,33 @@
-import { env } from "./config/env.js";
 import {
   getAllStates,
   getStateById,
   getTotalStates,
 } from "./services/stateService.js";
 
-console.log("Welcome to Discover India Backend!");
+async function main(): Promise<void> {
+  try {
+    console.log("Fetching state information...");
 
-console.log("\nAll States:");
-console.log(getAllStates());
+    const [states, state, total] = await Promise.all([
+      getAllStates(),
+      getStateById(2),
+      getTotalStates(),
+    ]);
 
-console.log("\nState with ID 2:");
-console.log(getStateById(2));
+    console.log("All States:", states);
+    console.log("Selected State:", state);
+    console.log("Total States:", total);
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Error:", error.message);
+    } else {
+      console.error("An unexpected error occurred");
+    }
 
-console.log("\nTotal States:");
-console.log(getTotalStates());
+    process.exitCode = 1;
+  } finally {
+    console.log("Operation completed");
+  }
+}
 
-console.log("\nState with ID 5:");
-console.log(getStateById(5));
-console.log("\nApplication Configuration:");
-
-console.log("App Name:", env.appName);
-console.log("Port:", env.port);
-console.log("Environment:", env.nodeEnv);
-console.log("Port Type:", typeof env.port);
+main();

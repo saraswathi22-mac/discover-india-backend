@@ -1,13 +1,23 @@
-import { states } from "../data/states.js";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import type { State } from "../types/state.js";
 
-export function getAllStates() {
-  return states;
+export async function getAllStates(): Promise<State[]> {
+  const filePath = resolve("src/data/states.json");
+
+  const data = await readFile(filePath, "utf-8");
+
+  return JSON.parse(data) as State[];
 }
 
-export function getStateById(id: number) {
+export async function getStateById(id: number): Promise<State | undefined> {
+  const states = await getAllStates();
+
   return states.find((state) => state.id === id);
 }
 
-export function getTotalStates() {
+export async function getTotalStates(): Promise<number> {
+  const states = await getAllStates();
+
   return states.length;
 }

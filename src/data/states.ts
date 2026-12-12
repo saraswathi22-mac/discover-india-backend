@@ -1,8 +1,4 @@
-interface State {
-  id: number;
-  name: string;
-  capital: string;
-}
+import type { State } from "../types/state.js";
 
 export const states: State[] = [
   {
