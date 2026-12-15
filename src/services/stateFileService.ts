@@ -6,13 +6,31 @@ import { logActivity } from "../utils/logger.js";
 const FILE_PATH = "src/data/states.json";
 
 async function readStates(): Promise<State[]> {
-  const data = await readFile(FILE_PATH, "utf8");
+  try {
+    const data = await readFile(FILE_PATH, "utf8");
 
-  return JSON.parse(data);
+    const states = JSON.parse(data);
+
+    if (!Array.isArray(states)) {
+      throw new Error("Invalid states data format!");
+    }
+
+    return states;
+  } catch (error) {
+    console.error("Error reading states file:", error);
+
+    throw error;
+  }
 }
 
 async function writeStates(states: State[]): Promise<void> {
-  await writeFile(FILE_PATH, JSON.stringify(states, null, 2), "utf8");
+  try {
+    await writeFile(FILE_PATH, JSON.stringify(states, null, 2), "utf8");
+  } catch (error) {
+    console.error("Error writing states file:", error);
+
+    throw error;
+  }
 }
 
 export async function getAllStates(): Promise<State[]> {
