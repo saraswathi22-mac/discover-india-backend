@@ -1,5 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import type { State } from "../types/state.js";
+import { validateState } from "../utils/stateValidator.js";
+import { logActivity } from "../utils/logger.js";
 
 const FILE_PATH = "src/data/states.json";
 
@@ -30,17 +32,32 @@ export async function getTotalStates(): Promise<number> {
 }
 
 export async function addState(newState: State): Promise<State> {
+  validateState(newState);
+
   const states = await readStates();
 
   const existingState = states.find((state) => state.id === newState.id);
 
   if (existingState) {
-    throw new Error("State already exists!");
+    throw new Error("State ID already exists!");
+  }
+
+  const duplicateName = states.some(
+    (state) =>
+      state.name.trim().toLowerCase() === newState.name.trim().toLowerCase()
+  );
+
+  if (duplicateName) {
+    throw new Error("State name already exists!");
   }
 
   states.push(newState);
 
   await writeStates(states);
+
+  await logActivity(
+    `CREATE: State added - ${newState.name} (ID: ${newState.id})`
+  );
 
   return newState;
 }
@@ -63,11 +80,15 @@ export async function updateState(
     id: existingState.id,
   };
 
+  validateState(updatedState);
+
   const updatedStates = states.map((state) =>
     state.id === id ? updatedState : state
   );
 
   await writeStates(updatedStates);
+
+  await logActivity(`UPDATE: State updated - ${updatedState.name} (ID: ${id})`);
 
   return updatedState;
 }
@@ -84,6 +105,10 @@ export async function deleteState(id: number): Promise<State> {
   const filteredStates = states.filter((state) => state.id !== id);
 
   await writeStates(filteredStates);
+
+  await logActivity(
+    `DELETE: State deleted - ${existingState.name} (ID: ${id})`
+  );
 
   return existingState;
 }

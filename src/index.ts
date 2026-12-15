@@ -1,7 +1,4 @@
 import {
-  getAllStates,
-  getStateById,
-  getTotalStates,
   addState,
   updateState,
   deleteState,
@@ -9,43 +6,21 @@ import {
 
 async function main() {
   try {
-    // INITIAL DATA
-    console.log("Initial count:", await getTotalStates());
-
-    // CREATE
-    const createdState = await addState({
-      id: 6,
-      name: "Rajasthan",
-      capital: "Jodhpur",
+    await addState({
+      id: 100,
+      name: "Goa",
+      capital: "Panaji",
     });
 
-    console.log("Created:", createdState);
-
-    // READ
-    const state = await getStateById(6);
-
-    console.log("Retrieved:", state);
-
-    // UPDATE
-    const updatedState = await updateState(6, {
-      capital: "Jaipur",
+    await updateState(100, {
+      capital: "Panaji",
     });
 
-    console.log("Updated:", updatedState);
+    await deleteState(100);
 
-    // DELETE
-    const deletedState = await deleteState(6);
-
-    console.log("Deleted:", deletedState);
-
-    // VERIFY
-    console.log("Find deleted state:", await getStateById(6));
-
-    console.log("Final count:", await getTotalStates());
-
-    console.log("Final states:", await getAllStates());
+    console.log("All CRUD operations completed!");
   } catch (error) {
-    console.error("Error:", error);
+    console.error(error);
   }
 }
 
